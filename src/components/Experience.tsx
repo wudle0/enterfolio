@@ -18,7 +18,7 @@ const detailByEntryId: Record<string, string[]> = {
 		"목업 환경 구축 [100%]",
 		"IaaS, PaaS 제품 웹 UI 개발 [75%]",
 		"ai 기반 신규 서비스 (LLM) UI 개발 [100%]",
-		"* 현업 보안 유지 및 트래픽 관리 이슈로 인해 페이지 바로가기는 제공하지 않습니다.",
+		"* 현업 보안 유지 및 트래픽 관리 이슈로 인해 예시 페이지 바로가기만 제공합니다.",
 	],
 	w2: [
 		"웹앱 마크업 및 프론트 개발 [70%]",
@@ -47,6 +47,9 @@ const detailByEntryId: Record<string, string[]> = {
 		"* https://homehobby.netlify.app/",
 	],
 };
+
+const DESIGN_SYSTEM_DETAIL = "디자인시스템 구성 및 정립 [70%]";
+const DESIGN_SYSTEM_DETAIL_URL = "https://design-exam.pages.dev";
 
 function TimelineBlock({ entries }: { entries: Entry[] }) {
 	const [openId, setOpenId] = useState<string | null>(null);
@@ -110,6 +113,7 @@ function TimelineBlock({ entries }: { entries: Entry[] }) {
 										const text = isStarLine ? line.slice(2) : line;
 										const isUrlLike = /^(https?:\/\/)?[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(text);
 										const href = isUrlLike && !text.startsWith("http") ? `https://${text}` : text;
+										const isDesignSystemDetail = line === DESIGN_SYSTEM_DETAIL;
 
 										return (
 											<Box
@@ -123,6 +127,37 @@ function TimelineBlock({ entries }: { entries: Entry[] }) {
 													</Link>
 												) : isStarLine ? (
 													line
+												) : isDesignSystemDetail ? (
+													<Box
+														component="span"
+														sx={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+														{`- ${line}`}
+														<Link
+															href={DESIGN_SYSTEM_DETAIL_URL}
+															target="_blank"
+															rel="noopener noreferrer"
+															underline="none"
+															sx={{
+																display: "inline-flex",
+																alignItems: "center",
+																justifyContent: "center",
+																height: "24px",
+																px: "10px",
+																borderRadius: "9999px",
+																backgroundColor: "var(--pf-primary)",
+																color: "#fff",
+																fontSize: "12px",
+																fontWeight: 600,
+																lineHeight: 1,
+																transition: "filter 0.2s ease",
+																"&:hover": {
+																	filter: "brightness(0.95)",
+																	textDecoration: "none",
+																},
+															}}>
+															바로가기
+														</Link>
+													</Box>
 												) : (
 													`- ${line}`
 												)}

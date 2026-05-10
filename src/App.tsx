@@ -13,7 +13,7 @@ import { Footer } from "./components/Footer";
 function Portfolio() {
 	const { role } = useParams<{ role: string }>();
 	const validRoles: Role[] = ["frontend", "publisher"];
-	const resolvedRole: Role = validRoles.includes(role as Role) ? (role as Role) : "frontend";
+	const resolvedRole: Role = validRoles.includes(role as Role) ? (role as Role) : "publisher";
 	const site = getSite(resolvedRole);
 
 	useEffect(() => {
@@ -37,7 +37,7 @@ export default function App() {
 	return (
 		<Routes>
 			<Route path="/:role" element={<Portfolio />} />
-			<Route path="/" element={<Navigate to="/frontend" replace />} />
+			<Route path="/" element={<Navigate to="/publisher" replace />} />
 		</Routes>
 	);
 }

@@ -3,6 +3,8 @@ import { Box, Button, Link, Stack, Tooltip, Typography } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import type { SiteData } from "../data/content";
 import { TechIcon } from "./TechIcon";
+import iosLogo from "../assets/image/img_ios_logo.png";
+import browserLogo from "../assets/image/browser_logo.png";
 
 type Entry = {
 	id: string;
@@ -34,7 +36,12 @@ const detailByEntryId: Record<string, string[]> = {
 		"공기관 정책 테스트",
 		"* 현업 보안 유지 및 트래픽 관리 이슈로 인해 페이지 바로가기는 제공하지 않습니다.",
 	],
-	p1: ["기획 및 정책 제작 [40%]", "웹 개발 [100%]", "웹뷰 앱 제작 [100%]", "* homewhere.pages.dev"],
+	p1: [
+		"기획 및 정책 제작 [40%]",
+		"웹 개발 [100%]",
+		"웹뷰 앱 제작 [100%]",
+		"* https://apps.apple.com/kr/app/%EC%9A%B0%EB%A6%AC%EC%A7%91%EC%9D%80%EC%96%B4%EB%94%94%EC%97%90-%EB%B0%A9%EA%B5%AC%ED%95%98%EA%B8%B0-%EC%B2%B4%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8/id6762584559",
+	],
 	p2: [
 		"기획 및 정책 제작 [100%]",
 		"웹 개발 [100%]",
@@ -50,6 +57,11 @@ const detailByEntryId: Record<string, string[]> = {
 
 const DESIGN_SYSTEM_DETAIL = "디자인시스템 구성 및 정립 [70%]";
 const DESIGN_SYSTEM_DETAIL_URL = "https://design-exam.pages.dev";
+
+const STAR_URL_LABELS: Record<string, string> = {
+	"https://presenttest.netlify.app/": "[선물추천 테스트 바로가기]",
+	"https://homehobby.netlify.app/": "[취미찾기 테스트 바로가기]",
+};
 
 function TimelineBlock({ entries }: { entries: Entry[] }) {
 	const [openId, setOpenId] = useState<string | null>(null);
@@ -103,7 +115,7 @@ function TimelineBlock({ entries }: { entries: Entry[] }) {
 								주요 업무 내용 보기
 							</Button>
 							{open ? (
-								<Typography className="experience-detail">
+								<Typography component="div" className="experience-detail">
 									{(
 										detailByEntryId[e.id] ?? [
 											"상세 업무 내용은 원본 포트폴리오를 참고하거나, 이 영역에 직접 작성하면 됩니다.",
@@ -114,6 +126,7 @@ function TimelineBlock({ entries }: { entries: Entry[] }) {
 										const isUrlLike = /^(https?:\/\/)?[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(text);
 										const href = isUrlLike && !text.startsWith("http") ? `https://${text}` : text;
 										const isDesignSystemDetail = line === DESIGN_SYSTEM_DETAIL;
+										const isAppStoreLink = isStarLine && text.startsWith("https://apps.apple.com/");
 
 										return (
 											<Box
@@ -121,9 +134,161 @@ function TimelineBlock({ entries }: { entries: Entry[] }) {
 												component="span"
 												display="block"
 												sx={isStarLine ? { mt: "12px" } : undefined}>
-												{isStarLine && isUrlLike ? (
+												{isAppStoreLink ? (
+													<Box
+														sx={{
+															display: "inline-flex",
+															flexDirection: "row",
+															alignItems: "flex-start",
+															gap: 3,
+															flexWrap: "wrap",
+														}}>
+														<Link
+															href={href}
+															target="_blank"
+															rel="noopener noreferrer"
+															aria-label="App Store에서 보기"
+															underline="none"
+															sx={{
+																display: "inline-flex",
+																flexDirection: "column",
+																alignItems: "center",
+																textAlign: "center",
+																gap: "6px",
+																color: "inherit",
+																"&:hover": { textDecoration: "none" },
+																"&:hover .experience-appstore-badge": {
+																	opacity: 0.92,
+																},
+															}}>
+															<Box
+																className="experience-appstore-badge"
+																component="img"
+																src={iosLogo}
+																alt="App Store에서 다운로드"
+																sx={{
+																	height: "40px",
+																	width: "auto",
+																	display: "block",
+																	borderRadius: 1,
+																	transition: "opacity 0.2s ease",
+																}}
+															/>
+															<Typography
+																component="span"
+																variant="caption"
+																sx={{
+																	fontSize: "11px",
+																	fontWeight: 600,
+																	letterSpacing: "0.04em",
+																	color: "var(--pf-text-muted)",
+																	lineHeight: 1.2,
+																	textAlign: "center",
+																}}>
+																[iOS]
+															</Typography>
+														</Link>
+														<Box
+															component="span"
+															aria-label="Android(AOS) 출시 예정"
+															sx={{
+																display: "inline-flex",
+																flexDirection: "column",
+																alignItems: "center",
+																textAlign: "center",
+																gap: "6px",
+																cursor: "default",
+															}}>
+															<Box
+																component="img"
+																src={iosLogo}
+																alt=""
+																aria-hidden
+																sx={{
+																	height: "40px",
+																	width: "auto",
+																	display: "block",
+																	borderRadius: 1,
+																	filter: "grayscale(1)",
+																	opacity: 0.55,
+																}}
+															/>
+															<Typography
+																component="span"
+																variant="caption"
+																sx={{
+																	fontSize: "11px",
+																	fontWeight: 600,
+																	letterSpacing: "0.04em",
+																	color: "var(--pf-text-muted)",
+																	lineHeight: 1.2,
+																	textAlign: "center",
+																}}>
+																[AOS]
+															</Typography>
+															<Typography
+																component="span"
+																variant="caption"
+																sx={{
+																	fontSize: "11px",
+																	fontWeight: 500,
+																	color: "var(--pf-text-muted)",
+																	lineHeight: 1.2,
+																	opacity: 0.85,
+																	textAlign: "center",
+																}}>
+																-출시예정-
+															</Typography>
+														</Box>
+														<Link
+															href="https://homewhere.pages.dev/"
+															target="_blank"
+															rel="noopener noreferrer"
+															aria-label="브라우저에서 보기"
+															underline="none"
+															sx={{
+																display: "inline-flex",
+																flexDirection: "column",
+																alignItems: "center",
+																textAlign: "center",
+																gap: "6px",
+																color: "inherit",
+																"&:hover": { textDecoration: "none" },
+																"&:hover .experience-browser-badge": {
+																	opacity: 0.92,
+																},
+															}}>
+															<Box
+																className="experience-browser-badge"
+																component="img"
+																src={browserLogo}
+																alt="브라우저에서 열기"
+																sx={{
+																	height: "40px",
+																	width: "auto",
+																	display: "block",
+																	borderRadius: 1,
+																	transition: "opacity 0.2s ease",
+																}}
+															/>
+															<Typography
+																component="span"
+																variant="caption"
+																sx={{
+																	fontSize: "11px",
+																	fontWeight: 600,
+																	letterSpacing: "0.04em",
+																	color: "var(--pf-text-muted)",
+																	lineHeight: 1.2,
+																	textAlign: "center",
+																}}>
+																[브라우저]
+															</Typography>
+														</Link>
+													</Box>
+												) : isStarLine && isUrlLike ? (
 													<Link href={href} target="_blank" rel="noopener noreferrer">
-														{text}
+														{STAR_URL_LABELS[text] ?? text}
 													</Link>
 												) : isStarLine ? (
 													line

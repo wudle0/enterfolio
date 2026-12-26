@@ -1,8 +1,58 @@
-/* mona-font: mona.woff2·"Mona" 없음 → web/mona.css의 실제 파일명·패밀리명 사용 */
+/* 모든 웹폰트는 로컬 파일 — 오프라인에서도 동작 */
+
+/* --- Nanum Square Neo (전역 본문) --- */
+@font-face {
+	font-family: "NanumSquareNeoVariable";
+	src: url("../../assets/fonts/nanum/NanumSquareNeo-Variable.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
 
 @font-face {
+	font-family: "NanumSquareNeo";
+	src: url("../../assets/fonts/nanum/NanumSquareNeoTTF-aLt.woff2") format("woff2");
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "NanumSquareNeo";
+	src: url("../../assets/fonts/nanum/NanumSquareNeoTTF-bRg.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "NanumSquareNeo";
+	src: url("../../assets/fonts/nanum/NanumSquareNeoTTF-cBd.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "NanumSquareNeo";
+	src: url("../../assets/fonts/nanum/NanumSquareNeoTTF-dEb.woff2") format("woff2");
+	font-weight: 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "NanumSquareNeo";
+	src: url("../../assets/fonts/nanum/NanumSquareNeoTTF-eHv.woff2") format("woff2");
+	font-weight: 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* --- Mona (Hero 등) --- */
+@font-face {
 	font-family: "Mona10";
-	src: url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona10.woff2") format("woff2");
+	src: url("../../assets/fonts/mona/Mona10.woff2") format("woff2");
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
@@ -10,8 +60,7 @@
 
 @font-face {
 	font-family: "Mona12 Text KR";
-	src: url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12TextKR.woff2")
-		format("woff2");
+	src: url("../../assets/fonts/mona/Mona12TextKR.woff2") format("woff2");
 	font-weight: normal;
 	font-style: normal;
 	font-display: swap;
@@ -19,8 +68,7 @@
 
 @font-face {
 	font-family: "Mona12 Emoji";
-	src: url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12Emoji.woff2")
-		format("woff2");
+	src: url("../../assets/fonts/mona/Mona12Emoji.woff2") format("woff2");
 	font-weight: normal;
 	font-style: normal;
 	font-display: swap;
@@ -28,13 +76,13 @@
 
 @font-face {
 	font-family: "Mona12 Color Emoji";
-	src: url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12ColorEmoji.woff2")
-		format("woff2");
+	src: url("../../assets/fonts/mona/Mona12ColorEmoji.woff2") format("woff2");
 	font-weight: normal;
 	font-style: normal;
 	font-display: swap;
 }
 
+/* --- Jeju (기존 로컬) --- */
 @font-face {
 	font-family: "Jeju";
 	src: url("../../assets/fonts/jeju.woff2") format("woff2");

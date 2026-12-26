@@ -36,6 +36,20 @@ const common = {
 		work: [
 			{
 				id: "w1",
+				period: "2026",
+				org: "주식회사 리즌디자인",
+				role: ["개발팀"],
+				stack: [
+					"Vue.js",
+					"Javascript",
+					"typescript",
+					"Storybook",
+					"Bitbucket",
+					"confluence",
+				],
+			},
+			{
+				id: "w2",
 				period: "2024 - 2025",
 				org: "오케스트로 주식회사",
 				role: ["솔루션 전략 본부"],
@@ -52,14 +66,14 @@ const common = {
 				],
 			},
 			{
-				id: "w2",
+				id: "w3",
 				period: "2022 - 2024",
 				org: "케어네이션 주식회사",
 				role: ["개발팀"],
 				stack: ["React.js", "Redux", "Vue.js", "Pinia", "Javascript", "typescript", "GitLab"],
 			},
 			{
-				id: "w3",
+				id: "w4",
 				period: "2021 - 2022",
 				org: "비엔시스템",
 				role: ["개발팀"],
@@ -69,13 +83,20 @@ const common = {
 		projects: [
 			{
 				id: "p1",
+				period: "2026",
+				org: "UIverse",
+				role: ["UI 패턴 라이브러리"],
+				stack: ["React.js", "typescript", "claude", "codex"],
+			},
+			{
+				id: "p2",
 				period: "2025 - 2026",
 				org: "우리집은 어디에",
 				role: ["자취방 체크리스트 기록 프로젝트"],
 				stack: ["React.js", "typescript", "Vite", "Figma"],
 			},
 			{
-				id: "p2",
+				id: "p3",
 				period: "2023",
 				org: "EUROVENT",
 				role: ["건축자재 브랜드 웹사이트 개발"],

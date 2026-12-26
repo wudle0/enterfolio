@@ -14,7 +14,7 @@ export const theme = createTheme({
 		},
 	},
 	typography: {
-		/* 나눔스퀘어 네오: index.html pstatic CDN과 동일한 @font-face 패밀리명 */
+		/* 나눔스퀘어 네오: _font-face.scss 로컬 파일 */
 		fontFamily:
 			'"NanumSquareNeoVariable", "NanumSquareNeo", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif',
 		fontSize: 14,
